@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --color-accent: #2563eb;
+  --color-accent-light: #3b82f6;
+}
+
+body {
+  @apply bg-stone-50 min-h-screen antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  /* Safe area padding for notched devices */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Prevent iOS zoom on input focus - ensure 16px minimum */
+input[type="number"],
+select {
+  @apply transition-all duration-200;
+  font-size: 16px; /* Prevents iOS zoom */
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 640px) {
+  input[type="number"],
+  select {
+    min-height: 48px; /* Recommended touch target size */
+  }
+}
+
+/* Smooth scrolling on iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent text selection on double-tap for labels */
+label {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Fix for iOS select dropdown arrow */
+select {
+  -webkit-appearance: none;
+}
